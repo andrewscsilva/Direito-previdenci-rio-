@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direito Previdenciário — Camila</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:     #1B3A6B;
+  --azul2:    #2E6DB4;
+  --azulc:    #E8F0FB;
+  --verde:    #1A5C2A;
+  --verdec:   #E6F5EB;
+  --laranja:  #C2610F;
+  --larc:     #FEF3E2;
+  --roxo:     #5B21B6;
+  --roxoc:    #EDE9FE;
+  --verm:     #991B1B;
+  --vermc:    #FEE2E2;
+  --amar:     #92400E;
+  --amarc:    #FFFBEB;
+  --cinza1:   #1F2937;
+  --cinza2:   #374151;
+  --cinza3:   #6B7280;
+  --cinzac:   #F9FAFB;
+  --branco:   #FFFFFF;
+  --border:   #E5E7EB;
+  --sombra:   0 4px 24px rgba(27,58,107,.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'DM Sans',sans-serif;background:#F4F7FB;color:var(--cinza1);line-height:1.7}
+
+/* ── LAYOUT ── */
+.shell{display:grid;grid-template-columns:280px 1fr;min-height:100vh}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.sidebar{display:none}}
+
+/* ── SIDEBAR ── */
+.sidebar{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--azul);color:#fff;padding:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}
+.sidebar::-webkit-scrollbar{width:4px}
+.sidebar::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+.side-logo{padding:28px 24px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.side-logo h1{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:900;line-height:1.2;color:#fff}
+.side-logo p{font-size:.75rem;color:rgba(255,255,255,.6);margin-top:4px;font-family:'DM Mono',monospace}
+.side-nav{padding:16px 0 24px}
+.nav-group{margin-bottom:6px}
+.nav-label{font-size:.65rem;font-weight:600;letter-spacing:.1em;color:rgba(255,255,255,.4);text-transform:uppercase;padding:10px 24px 4px}
+.nav-item{display:block;padding:7px 24px;font-size:.82rem;color:rgba(255,255,255,.75);text-decoration:none;transition:all .18s;border-left:3px solid transparent;cursor:pointer}
+.nav-item:hover,.nav-item.active{background:rgba(255,255,255,.08);color:#fff;border-left-color:#F59E0B}
+
+/* ── CONTEÚDO ── */
+.main{overflow:hidden}
+.topbar{background:#fff;border-bottom:1px solid var(--border);padding:16px 40px;position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;box-shadow:0 1px 8px rgba(0,0,0,.05)}
+.topbar-title{font-size:.9rem;color:var(--cinza3);font-weight:500}
+.topbar-badge{background:var(--azulc);color:var(--azul2);font-size:.72rem;font-weight:600;padding:4px 12px;border-radius:20px;font-family:'DM Mono',monospace}
+.content{padding:36px 40px 80px;max-width:900px}
+@media(max-width:700px){.content{padding:24px 16px 60px}.topbar{padding:14px 16px}}
+
+/* ── CAPA ── */
+.capa{background:linear-gradient(135deg,var(--azul) 0%,#2E6DB4 60%,#1B3A6B 100%);border-radius:20px;padding:56px 48px;color:#fff;margin-bottom:48px;position:relative;overflow:hidden}
+.capa::before{content:'⚖';position:absolute;right:-20px;top:-30px;font-size:200px;opacity:.06;line-height:1}
+.capa .tag{display:inline-block;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px;font-family:'DM Mono',monospace}
+.capa h1{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:900;line-height:1.1;margin-bottom:12px}
+.capa p{color:rgba(255,255,255,.8);font-size:1rem;max-width:480px}
+.capa .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.capa .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);font-size:.72rem;padding:5px 12px;border-radius:8px;font-weight:500}
+.capa .by{margin-top:28px;font-size:.8rem;color:rgba(255,255,255,.55)}
+.capa .by strong{color:#F59E0B}
+
+/* ── ÍNDICE ── */
+.indice{background:#fff;border-radius:16px;border:1px solid var(--border);padding:28px 32px;margin-bottom:48px;box-shadow:var(--sombra)}
+.indice h2{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--azul);margin-bottom:20px}
+.indice-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:600px){.indice-grid{grid-template-columns:1fr}}
+.indice-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--cinzac);transition:background .15s;text-decoration:none;color:var(--cinza1)}
+.indice-item:hover{background:var(--azulc)}
+.indice-num{font-family:'DM Mono',monospace;font-size:.72rem;font-weight:600;color:var(--azul2);min-width:22px}
+.indice-txt{font-size:.85rem;font-weight:500}
+
+/* ── SEÇÃO MÓDULO ── */
+.modulo{margin-bottom:72px}
+.mod-header{border-radius:16px;padding:28px 32px;margin-bottom:28px;color:#fff;position:relative;overflow:hidden}
+.mod-header::after{content:'';position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.06)}
+.mod-header .mod-num{font-family:'DM Mono',monospace;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7;margin-bottom:8px}
+.mod-header h2{font-family:'Playfair Display',serif;font-size:1.9rem;font-weight:900;line-height:1.15}
+.mod-header p{opacity:.85;font-size:.9rem;margin-top:8px;max-width:500px}
+.bg-azul{background:linear-gradient(135deg,#1B3A6B,#2E6DB4)}
+.bg-verde{background:linear-gradient(135deg,#1A5C2A,#2E8B3A)}
+.bg-roxo{background:linear-gradient(135deg,#4C1D95,#7C3AED)}
+.bg-laranja{background:linear-gradient(135deg,#92400E,#D97706)}
+.bg-verm{background:linear-gradient(135deg,#7F1D1D,#DC2626)}
+.bg-teal{background:linear-gradient(135deg,#134E4A,#0D9488)}
+.bg-indigo{background:linear-gradient(135deg,#1E1B4B,#4338CA)}
+.bg-pink{background:linear-gradient(135deg,#701A75,#C026D3)}
+
+/* ── H3 ── */
+.sec{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--azul);margin:32px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--azulc)}
+
+/* ── TEXTO ── */
+p.txt{color:var(--cinza2);margin-bottom:16px;font-size:.95rem}
+p.txt strong{color:var(--cinza1)}
+
+/* ── BOXES ── */
+.box{border-radius:12px;padding:20px 24px;margin:20px 0;font-size:.88rem}
+.box-title{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.box-azul{background:var(--azulc);border-left:4px solid var(--azul2)}.box-azul .box-title{color:var(--azul)}
+.box-verde{background:var(--verdec);border-left:4px solid var(--verde)}.box-verde .box-title{color:var(--verde)}
+.box-laranja{background:var(--larc);border-left:4px solid var(--laranja)}.box-laranja .box-title{color:var(--laranja)}
+.box-verm{background:var(--vermc);border-left:4px solid var(--verm)}.box-verm .box-title{color:var(--verm)}
+.box-roxo{background:var(--roxoc);border-left:4px solid var(--roxo)}.box-roxo .box-title{color:var(--roxo)}
+.box-amar{background:var(--amarc);border-left:4px solid var(--amar)}.box-amar .box-title{color:var(--amar)}
+.box p,.box li{color:var(--cinza2);line-height:1.65}
+.box ul{padding-left:18px;margin-top:6px}
+.box li{margin-bottom:4px}
+
+/* ── TABELA ── */
+.tbl-wrap{overflow-x:auto;margin:20px 0;border-radius:12px;box-shadow:var(--sombra)}
+table{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff}
+thead tr{background:var(--azul);color:#fff}
+th{padding:11px 14px;text-align:left;font-weight:600;font-size:.78rem;letter-spacing:.04em}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--cinza2)}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:var(--cinzac)}
+tr:hover td{background:var(--azulc)}
+
+/* ── FLASHCARDS ── */
+.flashcards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+@media(max-width:600px){.flashcards{grid-template-columns:1fr}}
+.flash{border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.07);transition:transform .18s,box-shadow .18s}
+.flash:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.flash-front{background:var(--azulc);padding:16px 18px;border-left:4px solid var(--azul2)}
+.flash-front .lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--azul2);margin-bottom:6px}
+.flash-front p{font-size:.84rem;color:var(--azul);font-weight:500}
+.flash-back{background:var(--verdec);padding:16px 18px;border-left:4px solid var(--verde);display:none}
+.flash-back .lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--verde);margin-bottom:6px}
+.flash-back p{font-size:.83rem;color:var(--cinza2)}
+.flash.open .flash-front{display:none}
+.flash.open .flash-back{display:block}
+
+/* ── QUESTÕES ── */
+.questao{background:#fff;border-radius:14px;border:1px solid var(--border);padding:24px 28px;margin:16px 0;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.q-num{font-family:'DM Mono',monospace;font-size:.72rem;font-weight:600;color:var(--azul2);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.q-enunc{font-size:.9rem;color:var(--cinza1);margin-bottom:14px;font-weight:500;line-height:1.6}
+.q-alt{display:block;padding:8px 12px;border-radius:8px;font-size:.85rem;color:var(--cinza2);margin:4px 0;cursor:pointer;transition:background .15s;border:1.5px solid transparent}
+.q-alt:hover{background:var(--azulc);border-color:var(--azul2)}
+.q-alt.correta{background:var(--verdec);border-color:var(--verde);color:var(--verde);font-weight:600}
+.q-alt.errada{background:var(--vermc);border-color:var(--verm);color:var(--verm)}
+.q-gab{display:none;margin-top:14px;background:var(--verdec);border-left:4px solid var(--verde);border-radius:8px;padding:14px 18px;font-size:.84rem;color:var(--cinza2);line-height:1.65}
+.q-gab.show{display:block}
+.q-gab strong{color:var(--verde)}
+
+/* ── MACETE ── */
+.macete{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1.5px dashed #F59E0B;border-radius:12px;padding:18px 22px;margin:18px 0;font-size:.88rem}
+.macete .mac-title{font-weight:700;color:#92400E;margin-bottom:6px;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.macete p,.macete li{color:var(--cinza2)}
+
+/* ── ARTIGO ── */
+.artigo{background:#fff;border-radius:12px;border:1px solid var(--border);padding:20px 24px;margin:12px 0}
+.art-ref{font-family:'DM Mono',monospace;font-size:.75rem;font-weight:700;color:var(--azul);background:var(--azulc);display:inline-block;padding:3px 10px;border-radius:6px;margin-bottom:10px}
+.art-nome{font-weight:700;color:var(--cinza1);margin-bottom:6px;font-size:.95rem}
+.art-body{font-size:.85rem;color:var(--cinza2);line-height:1.65}
+.art-dica{margin-top:10px;padding:10px 14px;background:var(--larc);border-radius:8px;font-size:.82rem;color:var(--laranja)}
+
+/* ── RESUMÃO FINAL ── */
+.resumao{background:linear-gradient(135deg,var(--azul),#2E6DB4);border-radius:20px;padding:36px 40px;color:#fff;margin:40px 0}
+.resumao h2{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:20px}
+.resumao li{margin-bottom:8px;font-size:.9rem;opacity:.9;padding-left:4px}
+.resumao ul{list-style:none;padding:0}
+.resumao ul li::before{content:'✅ ';margin-right:4px}
+
+/* ── TOP 15 ── */
+.top15{background:var(--amarc);border:2px solid #F59E0B;border-radius:16px;padding:28px 32px;margin:24px 0}
+.top15 h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--amar);margin-bottom:16px}
+.top15 li{padding:6px 0;border-bottom:1px dashed #FDE68A;font-size:.88rem;color:var(--cinza1)}
+.top15 li:last-child{border-bottom:none}
+
+/* ── PLANO 7 DIAS ── */
+.plano{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:20px 0}
+.dia{background:#fff;border-radius:12px;border:1px solid var(--border);padding:16px 18px;transition:box-shadow .18s}
+.dia:hover{box-shadow:var(--sombra)}
+.dia-num{font-family:'DM Mono',monospace;font-size:.7rem;font-weight:700;color:var(--azul2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.dia-titulo{font-weight:700;color:var(--cinza1);margin-bottom:6px;font-size:.88rem}
+.dia-desc{font-size:.8rem;color:var(--cinza3);line-height:1.5}
+
+/* ── SCROLL BTN ── */
+.scroll-top{position:fixed;bottom:28px;right:28px;background:var(--azul);color:#fff;border:none;width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 14px rgba(27,58,107,.35);transition:background .18s,transform .18s;z-index:100;display:flex;align-items:center;justify-content:center}
+.scroll-top:hover{background:var(--azul2);transform:translateY(-2px)}
+
+/* ── SEPARADOR ── */
+.sep{height:1px;background:var(--border);margin:40px 0}
+
+/* ── BADGE IMPORTANTE ── */
+.badge-imp{display:inline-flex;align-items:center;gap:5px;background:var(--vermc);color:var(--verm);font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:6px;margin-left:8px;vertical-align:middle}
+.badge-prova{display:inline-flex;align-items:center;gap:5px;background:#FEF3C7;color:#92400E;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:6px;margin-left:8px;vertical-align:middle}
+
+/* ── ANIMS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.modulo{animation:fadeUp .4s ease both}
+</style>
+</head>
+<body>
+
+<div class="shell">
+<!-- ══ SIDEBAR ══ -->
+<aside class="sidebar">
+  <div class="side-logo">
+    <h1>Direito Previdenciário</h1>
+    <p>Material Premium · Camila</p>
+  </div>
+  <nav class="side-nav">
+    <div class="nav-group">
+      <div class="nav-label">Módulos</div>
+      <a class="nav-item" onclick="goTo('mod1')">📘 1. Carência</a>
+      <a class="nav-item" onclick="goTo('mod2')">📗 2. Qualidade de Segurado</a>
+      <a class="nav-item" onclick="goTo('mod3')">📙 3. Tempo de Contribuição</a>
+      <a class="nav-item" onclick="goTo('mod4')">📊 4. Cálculos Previdenciários</a>
+      <a class="nav-item" onclick="goTo('mod5')">👶 5. Salário-Maternidade</a>
+      <a class="nav-item" onclick="goTo('mod6')">🏥 6. Doenças da Lista</a>
+      <a class="nav-item" onclick="goTo('mod7')">🌾 7. Segurado Especial</a>
+      <a class="nav-item" onclick="goTo('mod8')">📜 8. Artigos Importantes</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Revisão Final</div>
+      <a class="nav-item" onclick="goTo('resumao')">⚡ Resumão Geral</a>
+      <a class="nav-item" onclick="goTo('questoes')">🏆 20 Questões</a>
+      <a class="nav-item" onclick="goTo('top15')">🎯 O que Mais Cai</a>
+      <a class="nav-item" onclick="goTo('plano')">📅 Plano 7 Dias</a>
+      <a class="nav-item" onclick="goTo('tecnicas')">🧠 Técnicas de Memória</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- ══ CONTEÚDO ══ -->
+<main class="main">
+  <div class="topbar">
+    <span class="topbar-title">⚖️ Direito Previdenciário · Material Completo</span>
+    <span class="topbar-badge">Lei 8.213/91 · EC 103/2019 · CF/88</span>
+  </div>
+
+  <div class="content">
+
+    <!-- CAPA -->
+    <div class="capa">
+      <div class="tag">Curso Premium · 2025</div>
+      <h1>Direito Previdenciário</h1>
+      <p>Material de estudo completo preparado especialmente para <strong style="color:#F59E0B">Camila</strong> — didático, profundo e pronto para concursos.</p>
+      <div class="chips">
+        <span class="chip">📘 8 Módulos</span>
+        <span class="chip">🏆 20 Questões</span>
+        <span class="chip">🗂️ Flashcards</span>
+        <span class="chip">🎯 Top 15 Pontos</span>
+        <span class="chip">📅 Plano 7 dias</span>
+      </div>
+      <div class="by">Material elaborado com base na <strong>Lei 8.213/91</strong>, <strong>EC 103/2019</strong> e <strong>CF/88</strong></div>
+    </div>
+
+    <!-- ÍNDICE -->
+    <div class="indice" id="indice">
+      <h2>📋 Índice</h2>
+      <div class="indice-grid">
+        <a class="indice-item" onclick="goTo('mod1')"><span class="indice-num">01</span><span class="indice-txt">Carência</span></a>
+        <a class="indice-item" onclick="goTo('mod2')"><span class="indice-num">02</span><span class="indice-txt">Qualidade de Segurado</span></a>
+        <a class="indice-item" onclick="goTo('mod3')"><span class="indice-num">03</span><span class="indice-txt">Tempo de Contribuição</span></a>
+        <a class="indice-item" onclick="goTo('mod4')"><span class="indice-num">04</span><span class="indice-txt">Cálculos Previdenciários</span></a>
+        <a class="indice-item" onclick="goTo('mod5')"><span class="indice-num">05</span><span class="indice-txt">Salário-Maternidade</span></a>
+        <a class="indice-item" onclick="goTo('mod6')"><span class="indice-num">06</span><span class="indice-txt">Doenças da Lista</span></a>
+        <a class="indice-item" onclick="goTo('mod7')"><span class="indice-num">07</span><span class="indice-txt">Segurado Especial</span></a>
+        <a class="indice-item" onclick="goTo('mod8')"><span class="indice-num">08</span><span class="indice-txt">Artigos Importantes</span></a>
+        <a class="indice-item" onclick="goTo('resumao')"><span class="indice-num">⚡</span><span class="indice-txt">Resumão Geral</span></a>
+        <a class="indice-item" onclick="goTo('questoes')"><span class="indice-num">🏆</span><span class="indice-txt">20 Questões Comentadas</span></a>
+      </div>
+    </div>
+
+<!-- ══════ MÓDULO 1 ══════ -->
+<div class="modulo" id="mod1">
+  <div class="mod-header bg-azul">
+    <div class="mod-num">Módulo 01</div>
+    <h2>📘 Carência</h2>
+    <p>O portão de entrada dos benefícios previdenciários — Arts. 24 a 27 da Lei 8.213/91</p>
+  </div>
+
+  <h3 class="sec">1.1 Conceito</h3>
+  <p class="txt">A <strong>carência</strong> é o número mínimo de contribuições mensais que o segurado precisa ter para ter direito a um benefício. Pense como a <em>"mensalidade mínima de adesão"</em> de um plano de saúde: você precisa pagar um número mínimo de meses antes de poder usar o plano.</p>
+
+  <div class="box box-azul">
+    <div class="box-title">📖 Art. 24 — Conceito Legal</div>
+    <p>Período de carência é o número mínimo de contribuições mensais indispensáveis para que o beneficiário faça jus ao benefício, consideradas a partir do transcurso do primeiro dia dos meses de suas competências.</p>
+    <ul style="margin-top:10px">
+      <li>🔑 Conta-se pela <strong>competência</strong> (mês), não pelo dia do pagamento.</li>
+      <li>🔑 Carência ≠ Tempo de Contribuição (uma é para <em>acessar</em>; outra é para <em>calcular</em>).</li>
+    </ul>
+  </div>
+
+  <h3 class="sec">1.2 Tabela de Carências <span class="badge-prova">⭐ Mais Cobrado</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Benefício</th><th>Carência</th><th>Base Legal</th></tr></thead>
+      <tbody>
+        <tr><td>Aposentadoria por Idade</td><td><strong>180 meses (15 anos)</strong></td><td>Art. 25, II</td></tr>
+        <tr><td>Aposentadoria por TC / Especial</td><td><strong>180 meses (15 anos)</strong></td><td>Art. 25, II</td></tr>
+        <tr><td>Auxílio por Incap. Temporária</td><td><strong>12 meses</strong></td><td>Art. 25, I</td></tr>
+        <tr><td>Aposentadoria por Incap. Permanente</td><td><strong>12 meses</strong></td><td>Art. 25, I</td></tr>
+        <tr><td>Salário-Maternidade (CI/Facultativa)</td><td><strong>10 meses</strong></td><td>Art. 25, III</td></tr>
+        <tr><td>Pensão por Morte</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26</td></tr>
+        <tr><td>Auxílio-Acidente</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26</td></tr>
+        <tr><td>Salário-Família</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26</td></tr>
+        <tr><td>Auxílio-Reclusão</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26</td></tr>
+        <tr><td>Reabilitação Profissional</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26</td></tr>
+        <tr><td>Aux. Incap. Temp. por <strong>Acidente</strong></td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26, II</td></tr>
+        <tr><td>Doenças da Lista (art. 151)</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Art. 26, II + 151</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="macete">
+    <div class="mac-title">💡 Macete — Benefícios SEM Carência: "PASS-AR"</div>
+    <p><strong>P</strong>ensão por Morte · <strong>A</strong>uxílio-Acidente · <strong>S</strong>alário-Família · <strong>S</strong>erviço de Reabilitação · <strong>A</strong>uxílio-Reclusão · <strong>R</strong>egras de acidente (art. 26, II)</p>
+  </div>
+
+  <h3 class="sec">1.3 Perda e Recuperação — Art. 27-A <span class="badge-imp">⚠️ Pegadinha</span></h3>
+  <div class="box box-laranja">
+    <div class="box-title">📖 Art. 27-A — Regra do 1/3</div>
+    <p>Após a perda da qualidade de segurado, as contribuições anteriores só serão computadas se o segurado contar, a partir da nova filiação, com no mínimo <strong>1/3 da carência exigida</strong> para o benefício.</p>
+    <ul style="margin-top:10px">
+      <li>🔑 Aposentadoria por idade (carência 180): precisa de <strong>60 novas contribuições</strong> (1/3 de 180)</li>
+      <li>🔑 Auxílio-doença (carência 12): precisa de <strong>4 novas contribuições</strong> (1/3 de 12)</li>
+    </ul>
+  </div>
+
+  <h3 class="sec">1.4 Carência × Tempo de Contribuição</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>CARÊNCIA</th><th>TEMPO DE CONTRIBUIÇÃO</th></tr></thead>
+      <tbody>
+        <tr><td>Número mínimo de contribuições para <strong>TER DIREITO</strong></td><td>Período total contribuído para <strong>CALCULAR</strong> o benefício</td></tr>
+        <tr><td>Regra de acesso (portão de entrada)</td><td>Regra de cálculo (fórmula matemática)</td></tr>
+        <tr><td>Conta em meses de competência</td><td>Conta em anos, meses e dias</td></tr>
+        <tr><td>Arts. 24 a 27 da Lei 8.213/91</td><td>Art. 29 ss. da Lei 8.213 + EC 103/2019</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec">🗂️ Flashcards — Carência</h3>
+  <p class="txt" style="font-size:.82rem;color:var(--cinza3)">Clique no card para ver a resposta.</p>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Qual é a carência para auxílio por incapacidade temporária?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>12 contribuições mensais. EXCEÇÃO: dispensa em caso de acidente de qualquer natureza ou doença da lista (art. 26, II + art. 151).</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Qual é a carência para aposentadoria por idade?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>180 contribuições mensais (15 anos). Prevista no art. 25, II da Lei 8.213/91.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>O auxílio-acidente exige carência?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>NÃO. É um dos benefícios expressamente dispensados de carência pelo art. 26 da Lei 8.213/91.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Qual é a carência do salário-maternidade da contribuinte individual?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>10 contribuições mensais (art. 25, III). A empregada, doméstica e avulsa NÃO precisam de carência.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 2 ══════ -->
+<div class="modulo" id="mod2">
+  <div class="mod-header bg-verde">
+    <div class="mod-num">Módulo 02</div>
+    <h2>📗 Qualidade de Segurado</h2>
+    <p>O "passaporte previdenciário" — Art. 15 da Lei 8.213/91</p>
+  </div>
+
+  <h3 class="sec">2.1 Conceito</h3>
+  <p class="txt">A <strong>qualidade de segurado</strong> é a condição jurídica que mantém o trabalhador e seus dependentes cobertos pela Previdência Social. É como a <em>"vigência do plano de saúde"</em>: enquanto você está pagando (ou dentro do período de graça), está coberto.</p>
+
+  <h3 class="sec">2.2 Período de Graça — Art. 15 <span class="badge-prova">⭐ Mais Cobrado</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Situação</th><th>Prazo</th><th>Prorrogação</th></tr></thead>
+      <tbody>
+        <tr><td>Recebendo benefício previdenciário</td><td style="color:var(--verde);font-weight:700">SEM LIMITE</td><td>Não aplicável</td></tr>
+        <tr><td>Desemprego involuntário c/ seguro-desemprego</td><td><strong>12 meses</strong></td><td>Até 24 meses (§ 1º)</td></tr>
+        <tr><td>Deixou de ser segurado obrigatório</td><td><strong>12 meses</strong></td><td>Até 24 meses (§ 1º)</td></tr>
+        <tr><td>Serviço militar obrigatório</td><td><strong>3 meses após licença</strong></td><td>Não</td></tr>
+        <tr><td>Segurado especial (art. 11, VII)</td><td><strong>Até 12 meses</strong></td><td>Não</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-laranja">
+    <div class="box-title">📖 Prorrogação para 24 meses — § 1º do Art. 15</div>
+    <p>O prazo de 12 meses é prorrogado para <strong>até 24 meses</strong> se o segurado já tiver pago mais de <strong>120 contribuições mensais</strong> sem interrupção que acarrete a perda da qualidade de segurado.</p>
+  </div>
+
+  <div class="macete">
+    <div class="mac-title">💡 Macete "120 → 24"</div>
+    <p>Se pagou <strong>120+ contribuições</strong>, o período de graça <strong>dobra</strong>: de 12 para 24 meses. A prorrogação máxima é sempre 24 meses — nunca mais.</p>
+  </div>
+
+  <h3 class="sec">2.3 Perda e Recuperação da Qualidade</h3>
+  <div class="box box-verm">
+    <div class="box-title">❌ Perda</div>
+    <p>Ocorre no dia <strong>seguinte ao término do período de graça</strong>. É automática — não depende de ato administrativo do INSS. Consequência: perde o direito a benefícios que dependem da qualidade de segurado.</p>
+  </div>
+  <div class="box box-verde">
+    <div class="box-title">♻️ Recuperação</div>
+    <p>A qualidade é recuperada a partir da <strong>primeira nova contribuição</strong>. As contribuições anteriores (pré-perda) só voltam a contar se o segurado pagar <strong>1/3 da carência</strong> do benefício pretendido (art. 27-A).</p>
+  </div>
+
+  <h3 class="sec">🗂️ Flashcards — Qualidade de Segurado</h3>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Segurado com 150 contribuições, desempregado: qual o período de graça?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>24 meses. Tem mais de 120 contribuições, então faz jus à prorrogação do § 1º do art. 15.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Quem recebe benefício mantém qualidade por quanto tempo?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>SEM LIMITE, enquanto durar o benefício. Exceções: auxílio-acidente e pecúlio (art. 15, I).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 3 ══════ -->
+<div class="modulo" id="mod3">
+  <div class="mod-header bg-roxo">
+    <div class="mod-num">Módulo 03</div>
+    <h2>📙 Tempo de Contribuição</h2>
+    <p>A régua da vida contributiva — EC 103/2019 (Reforma da Previdência)</p>
+  </div>
+
+  <h3 class="sec">3.1 Conceito</h3>
+  <p class="txt">O <strong>tempo de contribuição</strong> é o período total em que o segurado contribuiu ao RGPS, computado para fins de concessão e cálculo de aposentadoria. Diferente da carência (portão de entrada), o TC é a <em>"régua de medição"</em> da vida contributiva.</p>
+
+  <h3 class="sec">3.2 Tempo Rural <span class="badge-prova">⭐ Cobrado</span></h3>
+  <div class="box box-verde">
+    <div class="box-title">🌾 Regra do Tempo Rural</div>
+    <ul>
+      <li>Tempo rural <strong>antes de 31/10/1991</strong>: computa <strong>SEM contribuição</strong> (regra histórica)</li>
+      <li>Após 31/10/1991: precisa contribuir ou indenizar para averbar no RGPS</li>
+      <li>Exceção: segurado especial que busca aposentadoria rural por idade — não precisa indenizar</li>
+    </ul>
+  </div>
+  <div class="macete">
+    <div class="mac-title">💡 Macete</div>
+    <p><strong>"Rural antes de 91 = conta de graça."</strong> Após 1991, precisa contribuir ou indenizar.</p>
+  </div>
+
+  <h3 class="sec">3.3 Requisitos de Aposentadoria — EC 103/2019</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Homem</th><th>Mulher</th><th>TC Mínimo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Aposentadoria por Idade (urbana)</strong></td><td>65 anos</td><td>62 anos</td><td>15 anos (180 meses)</td></tr>
+        <tr><td><strong>Aposentadoria por Idade (rural)</strong></td><td>60 anos</td><td>55 anos</td><td>180 meses de atividade</td></tr>
+        <tr><td><strong>Pontos progressivos (2028)</strong></td><td>105 pontos</td><td>100 pontos</td><td>H: 35a · M: 30a</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-roxo">
+    <div class="box-title">🏛️ EC 103/2019 — Principais Mudanças</div>
+    <ul>
+      <li>❌ Extinção da aposentadoria por TC sem idade mínima</li>
+      <li>✅ Criação da aposentadoria com pontos progressivos (regras de transição)</li>
+      <li>✅ Novo cálculo: <strong>60% + 2%</strong> por ano excedente</li>
+      <li>✅ Pedágio de 50% ou 100% para quem estava próximo da aposentadoria</li>
+    </ul>
+  </div>
+
+  <h3 class="sec">🗂️ Flashcards — Tempo de Contribuição</h3>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Qual a idade mínima para aposentadoria por idade após a EC 103/2019?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>Homem: 65 anos | Mulher: 62 anos. Ambos precisam de 180 meses (15 anos) de TC.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>O tempo rural anterior a 1991 exige recolhimento de contribuições?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>NÃO. Tempo rural pré-31/10/1991 conta sem contribuição para o RGPS — é uma exceção histórica expressa em lei.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 4 ══════ -->
+<div class="modulo" id="mod4">
+  <div class="mod-header bg-laranja">
+    <div class="mod-num">Módulo 04</div>
+    <h2>📊 Cálculos Previdenciários</h2>
+    <p>Salário de benefício, percentuais e a regra dos 60% + 2%</p>
+  </div>
+
+  <h3 class="sec">4.1 Salário de Benefício</h3>
+  <div class="box box-azul">
+    <div class="box-title">📌 Regra Geral pós-EC 103/2019</div>
+    <p>Média aritmética simples de <strong>100% dos salários de contribuição desde julho de 1994</strong> (ou desde o início das contribuições, se posterior).</p>
+    <ul style="margin-top:8px">
+      <li>🔑 "100% desde 94" — pós-reforma, tudo conta, nada descarta.</li>
+      <li>🔑 Não pode ser inferior ao salário mínimo nem superar o teto do RGPS.</li>
+    </ul>
+  </div>
+
+  <h3 class="sec">4.2 Regra dos 60% + 2% <span class="badge-prova">⭐ Mais Cobrado</span></h3>
+  <div class="box box-verde">
+    <div class="box-title">🧮 Fórmula — Art. 26 da EC 103/2019</div>
+    <p><strong>Ponto de partida:</strong> 60% do salário de benefício</p>
+    <p style="margin-top:8px"><strong>Acréscimo:</strong> +2% por ano de TC que exceder:</p>
+    <ul>
+      <li>Para <strong>mulheres</strong>: o mínimo de 15 anos</li>
+      <li>Para <strong>homens</strong>: o mínimo de 20 anos</li>
+    </ul>
+    <p style="margin-top:8px"><strong>Para chegar a 100%:</strong> Homem = 40 anos · Mulher = 35 anos</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Exemplo</th><th>TC</th><th>Cálculo</th><th>Resultado</th></tr></thead>
+      <tbody>
+        <tr><td>Homem, 35 anos de TC</td><td>35a</td><td>60% + (15×2%)</td><td><strong>90%</strong></td></tr>
+        <tr><td>Homem, 40 anos de TC</td><td>40a</td><td>60% + (20×2%)</td><td><strong>100%</strong></td></tr>
+        <tr><td>Mulher, 30 anos de TC</td><td>30a</td><td>60% + (15×2%)</td><td><strong>90%</strong></td></tr>
+        <tr><td>Mulher, 35 anos de TC</td><td>35a</td><td>60% + (20×2%)</td><td><strong>100%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec">4.3 Auxílio × Aposentadoria por Incapacidade</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Benefício</th><th>Valor</th><th>Carência</th></tr></thead>
+      <tbody>
+        <tr><td>Auxílio Incap. Temporária (comum)</td><td><strong>91%</strong> do salário de benefício</td><td>12 meses</td></tr>
+        <tr><td>Auxílio Incap. Temporária (acidentário)</td><td><strong>100%</strong> do salário de benefício</td><td>SEM carência</td></tr>
+        <tr><td>Aposentadoria por Incap. Permanente</td><td><strong>100%</strong> do salário de benefício</td><td>12 meses</td></tr>
+        <tr><td>Grande Invalidez (+assistência permanente)</td><td><strong>100% + 25%</strong></td><td>12 meses</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-verm">
+    <div class="box-title">⚠️ Pegadinha Clássica — Os 25% da Grande Invalidez</div>
+    <p>O acréscimo de 25% para grande invalidez pode <strong>ultrapassar o teto do RGPS</strong>. Mas atenção: ele <strong>NÃO se incorpora à pensão por morte</strong> — cessa com o óbito do titular. Isso cai SEMPRE em prova!</p>
+  </div>
+
+  <h3 class="sec">🗂️ Flashcards — Cálculos</h3>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Mulher com 32 anos de TC: qual o percentual da aposentadoria?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>94%. Base: 60% + (17 anos excedentes aos 15 × 2%) = 60% + 34% = 94%.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Os 25% da grande invalidez integram a pensão por morte?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>NÃO. O acréscimo é pessoal e intransferível. Cessa com o óbito do titular (art. 45, § 1º da Lei 8.213/91).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 5 ══════ -->
+<div class="modulo" id="mod5">
+  <div class="mod-header bg-teal">
+    <div class="mod-num">Módulo 05</div>
+    <h2>👶 Salário-Maternidade</h2>
+    <p>Todas as hipóteses — Art. 71 da Lei 8.213/91</p>
+  </div>
+
+  <h3 class="sec">5.1 Duração por Hipótese <span class="badge-prova">⭐ Mais Cobrado</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Hipótese</th><th>Duração</th><th>Obs.</th></tr></thead>
+      <tbody>
+        <tr><td>🤰 Parto (normal, cesáreo ou prematuro)</td><td style="color:var(--verde);font-weight:700">120 dias</td><td>Início: 28 dias antes ou na data do parto</td></tr>
+        <tr><td>👶 Adoção / Guarda para adoção (até 12 anos)</td><td style="color:var(--verde);font-weight:700">120 dias</td><td>Equiparado ao parto pela EC 102/2019</td></tr>
+        <tr><td>💔 Natimorto (bebê nasce morto)</td><td style="color:var(--verde);font-weight:700">120 dias</td><td>Direito integral, mesmo sem nascimento com vida</td></tr>
+        <tr><td>🚫 Aborto não criminoso</td><td style="color:var(--verm);font-weight:700">14 dias (2 sem.)</td><td>Inclui espontâneo + estupro + anencéfalo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec">5.2 Carência por Categoria</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Segurada</th><th>Carência</th><th>Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Empregada (urbana/rural)</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Remuneração integral <strong>(sem teto!)</strong></td></tr>
+        <tr><td>Empregada doméstica</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Remuneração integral</td></tr>
+        <tr><td>Trabalhadora avulsa</td><td style="color:var(--verde);font-weight:700">SEM CARÊNCIA</td><td>Remuneração integral</td></tr>
+        <tr><td>Contribuinte individual</td><td><strong>10 contribuições</strong></td><td>1/12 dos 12 últimos salários (limitado ao teto)</td></tr>
+        <tr><td>Facultativa</td><td><strong>10 contribuições</strong></td><td>1/12 dos 12 últimos salários (limitado ao teto)</td></tr>
+        <tr><td>Segurada especial</td><td><strong>10 meses de atividade rural</strong></td><td>1 salário mínimo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="box box-verm">
+    <div class="box-title">⚠️ Pegadinha — Empregada: SEM TETO!</div>
+    <p>O salário-maternidade da empregada é pago com base na remuneração INTEGRAL, sem limitação ao teto do RGPS. Se ela ganha R$ 20.000, recebe R$ 20.000. A diferença é arcada pela empresa (que abate do FGTS/INSS patronal). A contribuinte individual SIM tem teto.</p>
+  </div>
+
+  <h3 class="sec">🗂️ Flashcards — Salário-Maternidade</h3>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Qual a duração do salário-maternidade em caso de natimorto?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>120 dias. Mesmo que o bebê nasça morto, a segurada tem direito integral. A mãe precisa de recuperação física e psicológica.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>A segurada especial precisa de quantas contribuições para o salário-maternidade?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>Nenhuma contribuição! Apenas comprova 10 meses de atividade rural. Benefício = 1 salário mínimo (art. 39, I da Lei 8.213/91).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 6 ══════ -->
+<div class="modulo" id="mod6">
+  <div class="mod-header bg-verm">
+    <div class="mod-num">Módulo 06</div>
+    <h2>🏥 Doenças da Lista</h2>
+    <p>Doenças que dispensam carência — Art. 151 da Lei 8.213/91</p>
+  </div>
+
+  <h3 class="sec">6.1 Lista do Art. 151 <span class="badge-imp">⚠️ Decorar!</span></h3>
+  <div class="box box-verm">
+    <div class="box-title">📋 Doenças que Dispensam Carência (Lista Taxativa)</div>
+    <div style="columns:2;column-gap:20px;margin-top:8px">
+      <ul>
+        <li>Tuberculose ativa</li>
+        <li>Hanseníase (lepra)</li>
+        <li>Alienação mental</li>
+        <li>Neoplasia maligna (câncer)</li>
+        <li>Cegueira</li>
+        <li>Paralisia irreversível e incapacitante</li>
+        <li>Cardiopatia grave</li>
+        <li>Doença de Parkinson</li>
+        <li>Espondilite anquilosante</li>
+        <li>Nefropatia grave</li>
+        <li>Doença de Paget avançada</li>
+        <li>AIDS / HIV</li>
+        <li>Contaminação por radiação</li>
+        <li>Hepatopatia grave</li>
+        <li>Esclerose múltipla</li>
+        <li>AVC agudo</li>
+        <li>Abdome agudo cirúrgico</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="macete">
+    <div class="mac-title">💡 Os 5 Mais Cobrados em Prova</div>
+    <p>1) Neoplasia maligna (câncer) · 2) AIDS · 3) Cardiopatia grave · 4) AVC agudo · 5) Alienação mental</p>
+  </div>
+
+  <h3 class="sec">6.2 Doença Preexistente — Art. 59, § 1º <span class="badge-imp">⚠️ Pegadinha</span></h3>
+  <div class="box box-laranja">
+    <div class="box-title">📖 Regra</div>
+    <p>Se a doença existia <strong>antes da filiação ao RGPS</strong>, em regra <strong>NÃO</strong> gera direito ao benefício por incapacidade.</p>
+    <p style="margin-top:8px"><strong>EXCEÇÃO IMPORTANTÍSSIMA:</strong> Se a doença <strong>SE AGRAVOU</strong> após a filiação, o segurado TEM DIREITO ao benefício pelo agravamento.</p>
+    <p style="margin-top:8px;background:var(--verdec);padding:8px 12px;border-radius:8px;color:var(--verde)">🔑 Exemplo: Ana tinha diabetes antes de se filiar. Não tem direito por diabetes. Mas se a diabetes evoluiu para insuficiência renal APÓS a filiação → tem direito pelo agravamento.</p>
+  </div>
+
+  <h3 class="sec">🗂️ Flashcards — Doenças da Lista</h3>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>A doença preexistente sempre impede o benefício por incapacidade?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>NÃO. Se a doença preexistente SE AGRAVAR após a filiação ao RGPS, o segurado tem direito ao benefício decorrente do agravamento (art. 59, § 1º).</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>A lista do art. 151 é taxativa ou exemplificativa?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>TAXATIVA. Somente as doenças expressamente listadas no art. 151 dispensam a carência. Não pode ser ampliada por ato do médico ou do INSS.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 7 ══════ -->
+<div class="modulo" id="mod7">
+  <div class="mod-header bg-indigo">
+    <div class="mod-num">Módulo 07</div>
+    <h2>🌾 Segurado Especial</h2>
+    <p>Trabalhador rural em economia familiar — Art. 11, VII da Lei 8.213/91</p>
+  </div>
+
+  <h3 class="sec">7.1 Conceito e Quem Pode Ser</h3>
+  <p class="txt">O <strong>segurado especial</strong> é o trabalhador rural que labora em <strong>regime de economia familiar</strong> — pequeno agricultor, pescador artesanal, seringueiro, extrativista — que vive do que produz com a família.</p>
+
+  <div class="box box-azul">
+    <div class="box-title">📖 Art. 11, VII — Quem é Segurado Especial?</div>
+    <ul>
+      <li>Produtor rural (individualmente ou em economia familiar)</li>
+      <li>Seringueiro e extrativista vegetal (inclusive carnaúba)</li>
+      <li>Pescador artesanal (pesca como profissão habitual)</li>
+      <li>Cônjuge, companheiro ou filho maior de 16 anos que trabalha na atividade</li>
+    </ul>
+    <p style="margin-top:10px"><strong>Perde a condição quem:</strong> possui área acima de 4 módulos fiscais; usa mão de obra assalariada permanente; tem renda principal de atividade urbana.</p>
+  </div>
+
+  <h3 class="sec">7.2 Aposentadoria Rural <span class="badge-prova">⭐ Mais Cobrado</span></h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Critério</th><th>Homem Rural</th><th>Mulher Rural</th><th>Base Legal</th></tr></thead>
+      <tbody>
+        <tr><td>Idade mínima</td><td><strong>60 anos</strong></td><td><strong>55 anos</strong></td><td>Art. 48, §§ 1º e 2º</td></tr>
+        <tr><td>Requisito de tempo</td><td colspan="2" style="text-align:center">180 meses de <strong>atividade rural</strong> (não contribuição)</td><td>Art. 39, I</td></tr>
+        <tr><td>Contribuições diretas</td><td colspan="2" style="text-align:center;color:var(--verde);font-weight:700">NÃO exigidas para aposentadoria rural</td><td>Art. 39</td></tr>
+        <tr><td>Valor do benefício</td><td colspan="2" style="text-align:center"><strong>1 salário mínimo</strong></td><td>Art. 39</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sec">7.3 Contribuição do Segurado Especial</h3>
+  <div class="box box-verde">
+    <div class="box-title">💰 Como Contribui?</div>
+    <p><strong>1,3%</strong> sobre a receita bruta da comercialização da produção rural, recolhido pelo adquirente (sub-rogação). Se vende diretamente ao consumidor, recolhe ele mesmo.</p>
+    <p style="margin-top:8px">✅ Pode opcionalmente recolher como CI (11% sobre o salário mínimo) para ter acesso a benefícios extras — sem perder a condição de segurado especial.</p>
+  </div>
+
+  <h3 class="sec">7.4 Prova da Atividade Rural <span class="badge-prova">⭐ Súmula 149 STJ</span></h3>
+  <div class="box box-laranja">
+    <div class="box-title">📖 Súmula 149 do STJ</div>
+    <p><em>"A prova exclusivamente testemunhal não basta à comprovação da atividade rurícola, para efeito da obtenção de benefício previdenciário."</em></p>
+    <p style="margin-top:8px">🔑 Tradução: precisa de ao menos <strong>1 documento</strong> que comprove a atividade rural. A testemunha complementa, mas não substitui.</p>
+  </div>
+  <p class="txt"><strong>Documentos aceitos:</strong> certidão de nascimento dos filhos como lavrador(a), contrato de arrendamento rural, declaração do sindicato rural, bloco de produtor rural, documentos fiscais de venda de produto rural, ITR, cadastro no INCRA.</p>
+
+  <h3 class="sec">🗂️ Flashcards — Segurado Especial</h3>
+  <div class="flashcards">
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>Qual a diferença de idade para aposentadoria rural vs. urbana?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>Rural: H-60 / M-55 anos. Urbano: H-65 / M-62 anos. Diferença de 5 anos a favor do trabalhador rural, como reconhecimento da dureza do trabalho no campo.</p></div>
+    </div>
+    <div class="flash" onclick="this.classList.toggle('open')">
+      <div class="flash-front"><div class="lbl">❓ Pergunta</div><p>A prova exclusivamente testemunhal é suficiente para o segurado especial?</p></div>
+      <div class="flash-back"><div class="lbl">✅ Resposta</div><p>NÃO. Súmula 149 STJ: precisa de início de prova documental contemporâneo ao período, que pode ser complementado por testemunhas.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ MÓDULO 8 ══════ -->
+<div class="modulo" id="mod8">
+  <div class="mod-header bg-pink">
+    <div class="mod-num">Módulo 08</div>
+    <h2>📜 Artigos Mais Cobrados</h2>
+    <p>Lei 8.213/91 + Constituição Federal — o que cai em provas</p>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 11 — Lei 8.213/91</span>
+    <div class="art-nome">Segurados Obrigatórios do RGPS</div>
+    <div class="art-body">Define TODAS as categorias: I-empregado, II-doméstico, III-contribuinte individual, IV-avulso, V-segurado especial. É a "porta de entrada" do sistema previdenciário.</div>
+    <div class="art-dica">🎯 Prova: questões adoram confundir empregado com contribuinte individual. Saiba quem é cada categoria.</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 15 — Lei 8.213/91</span>
+    <div class="art-nome">Qualidade de Segurado / Período de Graça</div>
+    <div class="art-body">Estabelece o período de graça: sem limite (recebendo benefício), 12 meses (regra geral), 24 meses (com 120+ contribuições ou desemprego registrado).</div>
+    <div class="art-dica">🎯 Prova: tabela dos prazos é muito cobrada. "12 → 24 meses se tiver 120+ contribuições."</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Arts. 24 a 27 — Lei 8.213/91</span>
+    <div class="art-nome">Carência</div>
+    <div class="art-body">Art. 24: conceito. Art. 25: carências específicas. Art. 26: benefícios sem carência. Art. 27-A: recuperação (1/3 da carência).</div>
+    <div class="art-dica">🎯 Prova: tabela de carências é a mais cobrada. Art. 27-A (1/3) é pegadinha clássica.</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 39 — Lei 8.213/91</span>
+    <div class="art-nome">Direito do Segurado Especial</div>
+    <div class="art-body">Garante ao segurado especial: salário-maternidade (10 meses de atividade rural), aposentadoria por idade rural, auxílio por incapacidade e outros sem exigência de contribuições diretas.</div>
+    <div class="art-dica">🎯 Prova: os 10 meses de atividade rural para maternidade ≠ os 10 meses de contribuição da CI/facultativa. Cai muito!</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 42 — Lei 8.213/91</span>
+    <div class="art-nome">Aposentadoria por Incapacidade Permanente</div>
+    <div class="art-body">100% do salário de benefício para total incapacidade. Acréscimo de 25% para grande invalidez (necessidade de assistência permanente).</div>
+    <div class="art-dica">🎯 Prova: os 25% podem ultrapassar o teto e NÃO se incorporam à pensão por morte. Isso cai SEMPRE!</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 48 — Lei 8.213/91</span>
+    <div class="art-nome">Aposentadoria por Idade</div>
+    <div class="art-body">Urbano: 65 (H) / 62 (M) anos. Rural (§§ 1º e 2º): 60 (H) / 55 (M) anos + 180 meses de atividade rural.</div>
+    <div class="art-dica">🎯 Prova: EC 103/2019 alterou a mulher urbana de 60 para 62 anos. Rural ainda é 55 para a mulher!</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 59 — Lei 8.213/91</span>
+    <div class="art-nome">Auxílio por Incapacidade Temporária</div>
+    <div class="art-body">§ 1º: doença preexistente não gera direito, SALVO agravamento posterior à filiação.</div>
+    <div class="art-dica">🎯 Prova: preexistente = sem direito; agravamento posterior = com direito. Confusão deliberada das bancas!</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 71 — Lei 8.213/91</span>
+    <div class="art-nome">Salário-Maternidade</div>
+    <div class="art-body">120 dias por parto, adoção (até 12 anos) e natimorto. 14 dias por aborto não criminoso.</div>
+    <div class="art-dica">🎯 Prova: NATIMORTO = 120 dias. ABORTO NÃO CRIMINOSO = 14 dias. Esses dois são os mais cobrados.</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 151 — Lei 8.213/91</span>
+    <div class="art-nome">Doenças que Dispensam Carência</div>
+    <div class="art-body">Lista taxativa de doenças graves: tuberculose, hanseníase, neoplasia maligna, AIDS, cardiopatia grave, AVC, alienação mental, cegueira, entre outras.</div>
+    <div class="art-dica">🎯 Prova: memorize a lista. Mais cobrados: neoplasia maligna, AIDS, cardiopatia grave e AVC agudo.</div>
+  </div>
+
+  <div class="artigo">
+    <span class="art-ref">Art. 201 — CF/88</span>
+    <div class="art-nome">Previdência Social na Constituição</div>
+    <div class="art-body">RGPS: caráter contributivo e filiação obrigatória, observados critérios que preservem o equilíbrio financeiro e atuarial. § 7º: H-65 / M-62 anos (EC 103/2019). § 9º: contagem recíproca RGPS ↔ RPPS.</div>
+    <div class="art-dica">🎯 Prova: caráter CONTRIBUTIVO + FILIAÇÃO OBRIGATÓRIA + equilíbrio financeiro e atuarial. Idades: H-65 e M-62.</div>
+  </div>
+</div>
+
+<div class="sep"></div>
+
+<!-- ══════ RESUMÃO ══════ -->
+<div class="resumao" id="resumao">
+  <h2>⚡ Resumão Geral</h2>
+  <ul>
+    <li>CARÊNCIA: nº mín. de contrib. para acesso (12m geral | 180m aposentadoria | 10m maternidade CI)</li>
+    <li>SEM CARÊNCIA: Pensão por morte, auxílio-acidente, salário-família, auxílio-reclusão, reabilitação + acidente (art. 26)</li>
+    <li>QUALIDADE DE SEGURADO: mantida pelo período de graça (12m → 24m com 120+ contrib. | sem limite c/ benefício)</li>
+    <li>PERDA E RECUPERAÇÃO: perda = dia seguinte ao fim do período de graça | recuperação = 1ª nova contrib. + 1/3 carência</li>
+    <li>TEMPO DE CONTRIBUIÇÃO: rural pré-91 conta sem contrib.; tempo especial converte com fator multiplicador</li>
+    <li>EC 103/2019: fim da aposen. por TC pura | H-65/M-62 | 60% + 2% por ano excedente</li>
+    <li>CÁLCULOS: salário de benefício = média 100% desde jul/94 | aux. incap. = 91% (comum) ou 100% (acident.)</li>
+    <li>SALÁRIO-MATERNIDADE: parto/adoção/natimorto = 120 dias | aborto não criminoso = 14 dias</li>
+    <li>DOENÇAS LISTA art.151: dispensam carência | doença pré-existente sem direito (exc. agravamento)</li>
+    <li>SEGURADO ESPECIAL: rural economia familiar | H-60/M-55 + 180m atividade | 1,3% na comercialização</li>
+  </ul>
+</div>
+
+<!-- ══════ QUESTÕES ══════ -->
+<div id="questoes">
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--azul);margin:40px 0 24px">🏆 20 Questões Estilo Concurso</h2>
+  <p class="txt" style="font-size:.85rem;color:var(--cinza3)">Clique na alternativa para ver o gabarito comentado.</p>
+
+  <div id="qs-container"></div>
+</div>
+
+<!-- ══════ TOP 15 ══════ -->
+<div class="top15" id="top15">
+  <h3>🎯 O Que Mais Cai em Concursos</h3>
+  <ol>
+    <li>⭐⭐⭐ Tabela de carências (12 / 180 / 10 meses e sem carência)</li>
+    <li>⭐⭐⭐ Período de graça: 12 meses → 24 meses com 120+ contribuições</li>
+    <li>⭐⭐⭐ Acidente de qualquer natureza DISPENSA carência (art. 26, II)</li>
+    <li>⭐⭐⭐ Aposentadoria: 60% + 2% por ano excedente (H > 20 anos / M > 15 anos)</li>
+    <li>⭐⭐⭐ Grande invalidez: 25% não integra pensão por morte</li>
+    <li>⭐⭐⭐ Salário-maternidade: 120 dias (parto) e 14 dias (aborto não criminoso)</li>
+    <li>⭐⭐⭐ Empregada: salário-maternidade = remuneração integral (sem teto!)</li>
+    <li>⭐⭐⭐ Segurado especial: aposentadoria H-60 / M-55 + 180 meses atividade rural</li>
+    <li>⭐⭐⭐ Prova rural: não basta prova exclusivamente testemunhal (Súmula 149 STJ)</li>
+    <li>⭐⭐⭐ Art. 151: lista TAXATIVA de doenças que dispensam carência</li>
+    <li>⭐⭐ Doença preexistente: sem direito, EXCETO agravamento posterior (art. 59, § 1º)</li>
+    <li>⭐⭐ Art. 27-A: precisa de 1/3 da carência para resgatar contrib. antigas após perda</li>
+    <li>⭐⭐ Contribuição segurado especial: 1,3% sobre comercialização (sub-rogação)</li>
+    <li>⭐⭐ Idades: H-65/M-62 (urbano) vs H-60/M-55 (rural) — EC 103/2019</li>
+    <li>⭐⭐ Contagem recíproca RGPS ↔ RPPS (art. 201, § 9º CF)</li>
+  </ol>
+</div>
+
+<!-- ══════ PLANO 7 DIAS ══════ -->
+<div id="plano">
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--azul);margin:40px 0 20px">📅 Plano de Revisão de 7 Dias</h2>
+  <div class="plano">
+    <div class="dia"><div class="dia-num">Dia 1</div><div class="dia-titulo">Carência</div><div class="dia-desc">Leitura + tabelas + 5 questões. Meta: dominar as carências de cada benefício.</div></div>
+    <div class="dia"><div class="dia-num">Dia 2</div><div class="dia-titulo">Qualidade de Segurado</div><div class="dia-desc">Leitura + tabela período de graça + 5 questões. Meta: dominar os prazos.</div></div>
+    <div class="dia"><div class="dia-num">Dia 3</div><div class="dia-titulo">Tempo de Contribuição</div><div class="dia-desc">Leitura + tabela idades + 5 questões. Meta: dominar regras pós-EC 103.</div></div>
+    <div class="dia"><div class="dia-num">Dia 4</div><div class="dia-titulo">Cálculos</div><div class="dia-desc">Leitura + fazer cálculos próprios + 5 questões. Meta: calcular com segurança.</div></div>
+    <div class="dia"><div class="dia-num">Dia 5</div><div class="dia-titulo">Maternidade + Doenças</div><div class="dia-desc">Leitura + lista art. 151 + 5 questões. Meta: durações e doenças da lista.</div></div>
+    <div class="dia"><div class="dia-num">Dia 6</div><div class="dia-titulo">Segurado Especial</div><div class="dia-desc">Leitura + comparativos + 5 questões. Meta: dominar as regras rurais.</div></div>
+    <div class="dia"><div class="dia-num">Dia 7</div><div class="dia-titulo">REVISÃO GERAL</div><div class="dia-desc">Resumão + 20 questões + Flashcards. Meta: consolidar tudo!</div></div>
+  </div>
+</div>
+
+<!-- ══════ TÉCNICAS ══════ -->
+<div id="tecnicas">
+  <h2 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--azul);margin:40px 0 20px">🧠 Técnicas de Memorização</h2>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="box box-azul"><div class="box-title">🔤 Acrônimos</div><p><strong>"PASS-AR"</strong> = sem carência. <strong>"120→24"</strong> = período de graça dobra. <strong>"1/3 da carência"</strong> = para resgatar contrib. antigas.</p></div>
+    <div class="box box-verde"><div class="box-title">🔗 Analogias</div><p>Carência = mensalidade mínima do plano. Qualidade de segurado = vigência do plano. TC = relógio da aposentadoria.</p></div>
+    <div class="box box-roxo"><div class="box-title">📊 Tabelas Mentais</div><p>Monte mentalmente: BENEFÍCIO | CARÊNCIA | BASE LEGAL. Grave as exceções (SEM carência: 6 casos + acidente + lista).</p></div>
+    <div class="box box-laranja"><div class="box-title">🔄 Revisão Espaçada</div><p>Dia 1 → Dia 2 → Dia 4 → Dia 7 → Dia 14. Use os flashcards deste material para revisar!</p></div>
+    <div class="box box-amar" style="grid-column:1/-1"><div class="box-title">🎤 Ensine para Aprender</div><p>Explique cada tema em voz alta (para alguém ou para você mesmo). Se travar, é sinal que ainda não entendeu. Grave áudios curtos. <em>"A melhor forma de aprender é ensinar."</em></p></div>
+  </div>
+</div>
+
+<div class="sep"></div>
+<p style="text-align:center;font-size:.78rem;color:var(--cinza3);margin-top:32px">⚖️ Material elaborado com base na Lei 8.213/91 e EC 103/2019 · Uso exclusivo para estudo da Camila</p>
+
+  </div><!-- /content -->
+</main>
+</div><!-- /shell -->
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function goTo(id){
+  const el=document.getElementById(id);
+  if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  event&&event.currentTarget&&event.currentTarget.classList.add('active');
+}
+
+// Questões
+const QS=[
+  {n:1,e:"João contribuiu por 8 meses e depois ficou desempregado por 2 anos. Voltou ao trabalho e contribuiu mais 5 meses. Sofreu acidente doméstico e pediu auxílio por incapacidade. Tem direito?",alts:["A) Não, pois não completou 12 meses neste novo período.","B) Não, pois perdeu as contribuições anteriores.","C) Sim, pois acidente de qualquer natureza dispensa carência.","D) Sim, pois somando os períodos tem mais de 12 contribuições."],gab:2,com:"Art. 26, II da Lei 8.213/91: o auxílio por incapacidade temporária decorrente de acidente de qualquer natureza (inclusive doméstico) independe de carência. João teria direito mesmo sem cumprir qualquer período contributivo."},
+  {n:2,e:"(CESPE) Marcos perdeu a qualidade de segurado. Retornou ao mercado formal. Após quantas contribuições poderá computar as anteriores para aposentadoria por idade (carência 180 meses)?",alts:["A) 12 contribuições","B) 36 contribuições","C) 60 contribuições","D) 90 contribuições"],gab:2,com:"Art. 27-A: após a perda da qualidade, o segurado precisa de 1/3 da carência do benefício pretendido. Para aposentadoria por idade: 1/3 de 180 = 60 contribuições."},
+  {n:3,e:"Ana contribuiu ao RGPS por exatamente 150 contribuições consecutivas. Ficou desempregada e não recebeu seguro-desemprego. Por quantos meses mantém a qualidade de segurada?",alts:["A) 12 meses","B) 18 meses","C) 24 meses","D) 36 meses"],gab:2,com:"Art. 15, § 1º: O prazo de 12 meses é prorrogado para até 24 meses quando o segurado já tiver pago mais de 120 contribuições. Ana tem 150 → 24 meses."},
+  {n:4,e:"(FCC) Pedro está recebendo auxílio por incapacidade temporária há 8 meses. Mantém a qualidade de segurado?",alts:["A) Sim, pelo máximo de 12 meses.","B) Sim, sem limite de tempo, enquanto receber o benefício.","C) Não, pois está afastado sem contribuir.","D) Sim, mas apenas pelos primeiros 6 meses."],gab:1,com:"Art. 15, I: mantém a qualidade de segurado, independentemente de contribuições, o segurado que está recebendo benefício (exceto auxílio-acidente e pecúlio). Não há limite de tempo."},
+  {n:5,e:"(CESPE) Roberto trabalhou na roça por 8 anos antes de 31/10/1991, sem contribuir ao INSS. Depois trabalhou como empregado urbano por 30 anos. Pode computar os 8 anos rurais para aposentadoria?",alts:["A) Não, pois nunca contribuiu no período rural.","B) Sim, pois o tempo rural pré-1991 conta sem contribuição.","C) Sim, mas deve indenizar as contribuições rurais.","D) Não, pois a aposentadoria exige contribuições efetivas."],gab:1,com:"O tempo de serviço rural prestado antes de 31/10/1991 pode ser computado como tempo de contribuição independentemente do recolhimento de contribuições. É uma exceção histórica expressa em lei."},
+  {n:6,e:"Carla é segurada do RGPS e conta com 32 anos de contribuição. Pela regra 60% + 2%, qual o percentual sobre seu salário de benefício?",alts:["A) 74%","B) 80%","C) 94%","D) 100%"],gab:2,com:"Para mulheres: 60% + (anos excedentes a 15 × 2%). Carla tem 32 anos: excede em 17 (32-15=17). Logo: 60% + (17×2%) = 60% + 34% = 94%."},
+  {n:7,e:"Pedro aposentou-se por incapacidade permanente e, por necessitar de assistência permanente, recebeu acréscimo de 25%. Esse acréscimo integra eventual pensão por morte aos seus dependentes?",alts:["A) Sim, integralmente.","B) Sim, mas apenas 50%.","C) Não. O acréscimo cessa com o óbito do beneficiário.","D) Sim, se o dependente também for inválido."],gab:2,com:"O acréscimo de 25% da grande invalidez (art. 45, § 1º) é pessoal e intransferível. Cessa com o óbito do titular, não se incorporando à pensão por morte. Ponto muito cobrado!"},
+  {n:8,e:"Marina é contribuinte individual e está grávida. Tem 8 contribuições mensais. Terá direito ao salário-maternidade?",alts:["A) Sim, pois o salário-maternidade não exige carência para CI.","B) Não, pois a CI precisa de 10 contribuições mensais.","C) Sim, pois grávida tem proteção constitucional irrestrita.","D) Não, pois só a empregada tem direito ao benefício."],gab:1,com:"Art. 25, III: a carência para salário-maternidade da contribuinte individual é de 10 contribuições mensais. Marina tem apenas 8, portanto não cumpriu a carência."},
+  {n:9,e:"(FCC) Rafaela é empregada e sofreu um aborto espontâneo na 12ª semana de gestação. Quantos dias de salário-maternidade tem direito?",alts:["A) Nenhum, pois não houve nascimento.","B) 14 dias (2 semanas).","C) 60 dias.","D) 120 dias."],gab:1,com:"O aborto NÃO criminoso (inclusive o espontâneo) confere à segurada 2 semanas (14 dias) de salário-maternidade. O aborto espontâneo é um dos casos de aborto não criminoso previstos em lei."},
+  {n:10,e:"Henrique é segurado do RGPS há 6 meses e foi diagnosticado com neoplasia maligna. O INSS pode negar o auxílio por incapacidade alegando que não completou a carência de 12 meses?",alts:["A) Sim, a carência de 12 meses é obrigatória.","B) Não, pois neoplasia maligna consta da lista do art. 151 e dispensa a carência.","C) Sim, salvo se tiver mais de 120 contribuições.","D) Não, pois segurado com menos de 12 meses sempre tem direito a emergências."],gab:1,com:"Art. 151: a neoplasia maligna (câncer) consta da lista de doenças que DISPENSAM carência para benefícios por incapacidade. Henrique tem qualidade de segurado e a doença é da lista: tem direito."},
+  {n:11,e:"Dona Maria trabalha na lavoura com família há 20 anos, em regime de economia familiar. Nunca fez contribuição direta ao INSS. Com 55 anos, pode se aposentar?",alts:["A) Não, pois nunca contribuiu ao INSS.","B) Sim, com 55 anos comprovando 180 meses de atividade rural, sem necessidade de contribuição direta.","C) Sim, mas precisará pagar as contribuições atrasadas.","D) Não, a EC 103/2019 exigiu que mulheres rurais tenham 62 anos."],gab:1,com:"Art. 48, §§ 1º e 2º da Lei 8.213/91: a segurada especial aposenta-se por idade com 55 anos e 180 meses de atividade rural, sem necessidade de contribuições diretas. A EC 103/2019 não alterou esse regramento para o segurado especial."},
+  {n:12,e:"(VUNESP) Sobre a prova de tempo rural para fins de aposentadoria do segurado especial, é correto afirmar:",alts:["A) A prova exclusivamente testemunhal é suficiente.","B) Basta qualquer documento com o nome do segurado.","C) A prova documental é imprescindível, podendo ser complementada por testemunhal.","D) O INSS deve buscar a prova de ofício."],gab:2,com:"Súmula 149 STJ: a prova exclusivamente testemunhal NÃO basta. É necessário início de prova documental contemporâneo ao período, que pode ser complementado por depoimento de testemunhas."},
+  {n:13,e:"Sobre o período de graça (art. 15), assinale a alternativa correta:",alts:["A) O segurado em gozo de benefício por incapacidade mantém qualidade por no máximo 12 meses.","B) O segurado desempregado com mais de 120 contribuições mantém qualidade por até 24 meses.","C) O desempregado sem 120 contribuições mantém qualidade por apenas 6 meses.","D) A qualidade de segurado nunca pode ser mantida por mais de 18 meses."],gab:1,com:"Art. 15, § 1º: O prazo de 12 meses é prorrogado para até 24 meses quando o segurado já pagou mais de 120 contribuições. (A) é errada: durante benefício é SEM LIMITE. (C) é falsa: 12 meses. (D) é falsa: pode chegar a 24 meses."},
+  {n:14,e:"A segurada empregada dispensada sem justa causa, que engravidou durante o período de graça, tem direito ao salário-maternidade?",alts:["A) Não, pois perdeu a condição de empregada.","B) Não, pois o salário-maternidade só é pago pela empresa.","C) Sim, pois mantém a qualidade de segurada durante o período de graça.","D) Sim, mas receberá apenas 1 salário mínimo."],gab:2,com:"Durante o período de graça, a segurada mantém a qualidade e tem direito a todos os benefícios que dependem dela, incluindo o salário-maternidade. O valor será a última remuneração — não apenas 1 SM (isso seria para a segurada especial)."},
+  {n:15,e:"O acréscimo de 25% na aposentadoria por incapacidade permanente se aplica quando:",alts:["A) O segurado tem mais de 60 anos.","B) O segurado foi vítima de acidente de trabalho.","C) O segurado necessita de assistência permanente de outra pessoa.","D) O segurado possui dependentes menores de 18 anos."],gab:2,com:"Art. 45 da Lei 8.213/91: o acréscimo de 25% é devido quando o aposentado por incapacidade permanente necessita de assistência permanente de outra pessoa (grande invalidez). Pode ultrapassar o teto e NÃO integra a pensão por morte."},
+  {n:16,e:"João, trabalhador rural, comprovou 15 anos de atividade rural como segurado especial. Nunca fez contribuições diretas ao INSS. Completou 60 anos. Tem direito à aposentadoria?",alts:["A) Não, pois nunca contribuiu.","B) Não, pois 15 anos de atividade não equivalem a 180 meses de contribuição.","C) Sim, pois 15 anos = 180 meses de atividade rural, sem necessidade de contribuições diretas.","D) Sim, mas o valor será proporcional ao tempo."],gab:2,com:"Art. 48, §§ 1º e 2º c/c art. 39: o segurado especial que comprova 180 meses de atividade rural e tem 60 anos (homem) faz jus à aposentadoria por idade rural com valor de 1 SM, SEM necessidade de contribuições diretas."},
+  {n:17,e:"Com relação às doenças que dispensam carência (art. 151), é correto afirmar:",alts:["A) A lista pode ser ampliada por ato do médico perito do INSS.","B) A dispensa de carência aplica-se apenas para aposentadoria por incapacidade.","C) A AIDS (HIV) está na lista, dispensando carência para benefícios por incapacidade.","D) A doença preexistente que consta da lista sempre gera direito ao benefício."],gab:2,com:"O art. 151 lista taxativamente as doenças que dispensam carência, incluindo a AIDS. (A) A lista é legal, não ampliável por ato administrativo. (B) Vale também para auxílio por incapacidade temporária. (D) Doença preexistente não gera direito se incapacidade não surgiu/agravou após a filiação."},
+  {n:18,e:"(FCC) O salário-maternidade da segurada empregada é calculado com base em:",alts:["A) 1 salário mínimo.","B) O menor valor entre a remuneração e o teto do RGPS.","C) A remuneração integral, sem limitação ao teto do RGPS.","D) A média dos últimos 12 salários."],gab:2,com:"O salário-maternidade da empregada (e avulsa) corresponde à remuneração INTEGRAL, SEM o limite do teto do RGPS. A contribuinte individual tem seu benefício limitado ao teto; a segurada especial recebe 1 salário mínimo."},
+  {n:19,e:"Para fins da regra '60% + 2%', homens e mulheres diferem porque:",alts:["A) O percentual inicial é diferente: 60% para mulheres e 65% para homens.","B) O acréscimo de 2% começa a contar após 15 anos para ambos.","C) O acréscimo de 2% começa após 15 anos para mulheres e após 20 anos para homens.","D) Homens atingem 100% com 35 anos e mulheres com 30 anos."],gab:2,com:"EC 103/2019: ponto de partida = 60% para todos. O acréscimo de 2% incide sobre cada ano além do mínimo: 15 anos para mulheres e 20 anos para homens. Para 100%: mulher = 35 anos; homem = 40 anos."},
+  {n:20,e:"(VUNESP) Após a perda da qualidade de segurado, as contribuições anteriores são computadas quando o segurado novo contribui com:",alts:["A) Pelo menos 12 novas contribuições.","B) 1/2 (metade) da carência exigida para o benefício.","C) 1/3 (um terço) da carência exigida para o benefício.","D) 2/3 (dois terços) da carência exigida para o benefício."],gab:2,com:"Art. 27-A da Lei 8.213/91: após a perda da qualidade, as contribuições anteriores só são computadas se o segurado reunir, a partir da nova filiação, no mínimo 1/3 da carência exigida. Exemplo: aposen. por idade exige 180 meses → precisa de 60 novas (1/3)."}
+];
+
+const cont=document.getElementById('qs-container');
+QS.forEach(q=>{
+  const div=document.createElement('div');
+  div.className='questao';
+  const altsHtml=q.alts.map((a,i)=>`<span class="q-alt" data-idx="${i}" onclick="responder(this,${q.n-1},${i})">${a}</span>`).join('');
+  div.innerHTML=`<div class="q-num">Questão ${q.n}</div><div class="q-enunc">${q.e}</div>${altsHtml}<div class="q-gab" id="gab${q.n-1}"><strong>✅ Gabarito: ${q.alts[q.gab]}</strong><br><br>💡 ${q.com}</div>`;
+  cont.appendChild(div);
+});
+
+function responder(el,qi,ai){
+  const q=QS[qi];
+  const alts=el.parentElement.querySelectorAll('.q-alt');
+  if(el.classList.contains('correta')||el.classList.contains('errada'))return;
+  alts.forEach((a,i)=>{
+    if(i===q.gab)a.classList.add('correta');
+    else if(i===ai)a.classList.add('errada');
+  });
+  document.getElementById('gab'+qi).classList.add('show');
+}
+
+// Scroll spy
+const sections=['mod1','mod2','mod3','mod4','mod5','mod6','mod7','mod8','resumao','questoes','top15','plano','tecnicas'];
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+      const match=document.querySelector(`.nav-item[onclick*="${e.target.id}"]`);
+      if(match)match.classList.add('active');
+    }
+  });
+},{threshold:.3});
+sections.forEach(id=>{const el=document.getElementById(id);if(el)obs.observe(el);});
+</script>
+</body>
+</html>
